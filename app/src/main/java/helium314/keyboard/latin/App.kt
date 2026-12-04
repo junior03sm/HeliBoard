@@ -12,6 +12,8 @@ import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.FoldableUtils
 import helium314.keyboard.latin.utils.LayoutUtilsCustom
 import helium314.keyboard.latin.utils.Log
+import helium314.keyboard.latin.utils.ToolbarKey
+import helium314.keyboard.latin.utils.addPinnedKey
 import helium314.keyboard.latin.utils.SubtypeSettings
 import helium314.keyboard.latin.utils.prefs
 import helium314.keyboard.latin.utils.upgradeToolbarPrefs
@@ -44,6 +46,12 @@ class App : Application() {
             scope.launch { Defaults.initDynamicDefaults(ctx) }
         )
         runBlocking { jobs.joinAll() } // word should be finished before anything else is started
+
+        // fixa o botão de correção por IA uma única vez; depois o usuário pode movê-lo ou removê-lo
+        if (!prefs().getBoolean("ai_key_pinned_once", false)) {
+            addPinnedKey(prefs(), ToolbarKey.AI_CORRECT)
+            prefs().edit().putBoolean("ai_key_pinned_once", true).apply()
+        }
 
         scope.launch { // do some uncritical work in background for faster startup
             SupportedEmojis.load(this@App)

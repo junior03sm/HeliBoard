@@ -6,6 +6,8 @@
 
 package helium314.keyboard.latin.inputlogic;
 
+import helium314.keyboard.latin.ai.AiCorrector;
+
 import static helium314.keyboard.latin.common.SuggestionSpanUtilsKt.getTextWithSuggestionSpan;
 
 import android.graphics.Color;
@@ -734,6 +736,13 @@ public final class InputLogic {
             }
             case KeyCode.SETTINGS:
                 mLatinIME.launchSettings();
+                break;
+            case KeyCode.AI_CORRECT:
+                commitTyped(sv, LastComposedWord.NOT_A_SEPARATOR);
+                AiCorrector.INSTANCE.correct(mLatinIME, sv);
+                break;
+            case KeyCode.AI_SETTINGS:
+                AiCorrector.INSTANCE.openSettings(mLatinIME);
                 break;
             case KeyCode.ACTION_NEXT:
                 performEditorAction(EditorInfo.IME_ACTION_NEXT);
