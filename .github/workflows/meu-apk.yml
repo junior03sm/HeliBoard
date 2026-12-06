@@ -13,10 +13,14 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - run: |
-          mkdir -p ~/.android
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -di > ~/.android/debug.keystore
+      - name: Preparar chave de assinatura
+        run: |
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -di > "$RUNNER_TEMP/marlin.keystore"
+          keytool -list -keystore "$RUNNER_TEMP/marlin.keystore" -storepass android -alias androiddebugkey | tail -2
+          echo "MARLINTECH_KEYSTORE=$RUNNER_TEMP/marlin.keystore" >> "$GITHUB_ENV"
       - run: bash ./gradlew assembleDebug
+      - name: Conferir assinatura (impressão digital pública)
+        run: keytool -printcert -jarfile app/build/outputs/apk/debug/*.apk | grep -E "Owner|SHA256"
       - uses: actions/upload-artifact@v4
         with:
           name: meu-teclado

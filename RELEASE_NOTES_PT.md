@@ -8,7 +8,7 @@ Teclado MarlinTech (baseado no HeliBoard) com um botão **✨** que corrige orto
 3. Abra o app, ative o teclado e selecione-o.
 4. Em Idiomas, adicione **Português (Brasil)**.
 
-Se o Android avisar que o app não foi verificado, use a opção avançada de instalação do próprio sistema. Se já tiver o HeliBoard *debug* instalado, desinstale-o antes.
+Se o Android avisar que o app não foi verificado, use a opção avançada de instalação do próprio sistema. Se já tiver o HeliBoard *debug* instalado, desinstale-o antes. Se o Android recusar uma atualização, desinstale a versão anterior e instale esta (só é preciso quando a assinatura mudou).
 
 ## Ativar a correção
 1. Crie uma chave gratuita em **aistudio.google.com/apikey**.

@@ -22,6 +22,18 @@ android {
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
     }
 
+    // assinatura estável: usa o keystore do segredo do GitHub quando o caminho é informado
+    signingConfigs {
+        getByName("debug") {
+            System.getenv("MARLINTECH_KEYSTORE")?.let { path ->
+                storeFile = file(path)
+                storePassword = "android"
+                keyAlias = "androiddebugkey"
+                keyPassword = "android"
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
