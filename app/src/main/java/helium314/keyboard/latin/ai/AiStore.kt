@@ -6,7 +6,7 @@ import java.io.File
 
 /** Chave e modelo ficam em noBackupFilesDir: não entram no backup do Android nem no do teclado. */
 object AiStore {
-    const val DEFAULT_MODEL = "gemini-flash-latest"
+    const val DEFAULT_MODEL = "gemini-flash-lite-latest"
 
     private fun keyFile(context: Context) = File(context.noBackupFilesDir, "ai_key")
     private fun modelFile(context: Context) = File(context.noBackupFilesDir, "ai_model")
