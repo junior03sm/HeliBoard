@@ -1,6 +1,6 @@
-# HeliBoard com correção por IA (versão de teste)
+# MarlinTech: teclado com correção por IA (versão de teste)
 
-Teclado HeliBoard com um botão **✨** que corrige ortografia e gramática usando o Gemini, do Google. Você aprova a correção antes de ela substituir o texto.
+Teclado MarlinTech (baseado no HeliBoard) com um botão **✨** que corrige ortografia e gramática usando o Gemini, do Google. Você aprova a correção antes de ela substituir o texto.
 
 ## Instalar
 1. Baixe o arquivo **.apk** abaixo, em *Assets*.
@@ -25,6 +25,9 @@ Selecione um trecho (ou deixe o campo inteiro) e toque no **✨**. Confira o res
 - O botão fica bloqueado em campos de senha, campos privados e no modo anônimo.
 - Na cota gratuita do Gemini, o Google pode usar o texto enviado para melhorar seus modelos. Veja os termos do Google.
 - Um teclado vê tudo o que você digita. Instale apenas se confiar em quem o distribui.
+
+## Contato
+Instagram: [@instajunior03](https://instagram.com/instajunior03)
 
 ## Código-fonte (GPL-3.0)
 Baseado no HeliBoard: https://github.com/HeliBorg/HeliBoard

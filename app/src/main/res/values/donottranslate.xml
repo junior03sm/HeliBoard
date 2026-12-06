@@ -70,8 +70,10 @@
     <!-- Description for Hebrew 2 subtype. -->
     <string name="subtype_hebrew_1452_2" translatable="false">%s (1452-2)</string>
 
-    <string name="english_ime_name" translatable="false">HeliBoard</string>
+    <string name="english_ime_name" translatable="false">MarlinTech</string>
     <!-- App slogan-->
-    <string name="app_slogan" translatable="false">100% FOSS keyboard, based on AOSP.</string>
+    <string name="about_instagram" translatable="false">Contato: @instajunior03</string>
+    <string name="about_instagram_description" translatable="false">Toque para abrir meu Instagram</string>
+    <string name="app_slogan" translatable="false">Teclado com correção por IA. Baseado no HeliBoard (código aberto).</string>
 
 </resources>

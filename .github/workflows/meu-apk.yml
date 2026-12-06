@@ -28,5 +28,5 @@ jobs:
           cp app/build/outputs/apk/debug/*.apk HeliBoard-IA.apk
           gh release create "ia-${{ github.run_number }}" HeliBoard-IA.apk \
             --target "${{ github.sha }}" \
-            --title "HeliBoard com correção por IA (#${{ github.run_number }})" \
+            --title "MarlinTech: teclado com correção por IA (#${{ github.run_number }})" \
             --notes-file RELEASE_NOTES_PT.md
