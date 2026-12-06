@@ -3,7 +3,7 @@
     SPDX-License-Identifier: GPL-3.0-only
 -->
 <resources>
-    <string name="english_ime_name" translatable="false">MarlinTech</string>
-    <string name="spell_checker_service_name" translatable="false">MarlinTech Spell Checker</string>
-    <string name="ime_settings" translatable="false">MarlinTech Settings</string>
+    <string name="english_ime_name" translatable="false">MerlinTech</string>
+    <string name="spell_checker_service_name" translatable="false">MerlinTech Spell Checker</string>
+    <string name="ime_settings" translatable="false">MerlinTech Settings</string>
 </resources>

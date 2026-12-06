@@ -1,6 +1,6 @@
-# MarlinTech: teclado com correção por IA (versão de teste)
+# MerlinTech: teclado com correção por IA (versão de teste)
 
-Teclado MarlinTech (baseado no HeliBoard) com um botão **✨** que corrige ortografia e gramática usando o Gemini, do Google. Você aprova a correção antes de ela substituir o texto.
+Teclado MerlinTech (baseado no HeliBoard) com um botão **✨** que corrige ortografia e gramática usando o Gemini, do Google. Você aprova a correção antes de ela substituir o texto.
 
 ## Instalar
 1. Baixe o arquivo **.apk** abaixo, em *Assets*.
