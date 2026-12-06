@@ -11,6 +11,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
+import kotlin.concurrent.thread
 
 class AiSettingsActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -40,11 +41,35 @@ class AiSettingsActivity : Activity() {
                 finish()
             }
         }
+        val result = TextView(this).apply { setTextIsSelectable(true) }
+        val test = Button(this).apply {
+            text = "Testar conexão"
+            setOnClickListener {
+                val testKey = key.text.toString().trim()
+                val testModel = model.text.toString().trim().ifEmpty { AiStore.DEFAULT_MODEL }
+                if (testKey.isEmpty()) {
+                    result.text = "Cole a chave primeiro."
+                    return@setOnClickListener
+                }
+                result.text = "Testando…"
+                thread {
+                    val answer = runCatching { AiCorrector.requestText(testKey, testModel, "eu vai amanha na cidade") }
+                    runOnUiThread {
+                        result.text = answer.fold(
+                            onSuccess = { "Funcionou. Resposta: $it" },
+                            onFailure = { "Erro: ${it.javaClass.simpleName}: ${it.message}" }
+                        )
+                    }
+                }
+            }
+        }
         layout.addView(label("Chave de API do Gemini"))
         layout.addView(key)
         layout.addView(label("Modelo"))
         layout.addView(model)
         layout.addView(save)
+        layout.addView(test)
+        layout.addView(result)
         layout.addView(label("O texto é enviado ao Google somente quando você toca no botão de correção."))
         setContentView(ScrollView(this).apply { addView(layout) })
     }
