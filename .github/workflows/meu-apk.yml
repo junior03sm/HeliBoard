@@ -1,6 +1,9 @@
 name: Meu APK
 on: workflow_dispatch
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -18,3 +21,12 @@ jobs:
         with:
           name: meu-teclado
           path: app/build/outputs/apk/debug/*.apk
+      - name: Publicar página de download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/*.apk HeliBoard-IA.apk
+          gh release create "ia-${{ github.run_number }}" HeliBoard-IA.apk \
+            --target "${{ github.sha }}" \
+            --title "HeliBoard com correção por IA (#${{ github.run_number }})" \
+            --notes-file RELEASE_NOTES_PT.md
